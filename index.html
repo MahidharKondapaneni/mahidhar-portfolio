@@ -50,7 +50,7 @@
     color: var(--text);
     font-family: var(--display);
     overflow-x: hidden;
-    cursor: none;
+    cursor: default;
   }
 
   /* Custom cursor */
@@ -1137,8 +1137,15 @@ setTimeout(type, 1200);
 // Scroll reveal
 const observer = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.12 });
+}, { threshold: 0.05, rootMargin: '0px 0px -50px 0px' });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// Also reveal elements already in view on load
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+}, 100);
 
 // Mouse glow on project cards
 document.querySelectorAll('.project-card').forEach(card => {
